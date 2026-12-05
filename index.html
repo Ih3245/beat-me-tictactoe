@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beat me if you can — Unbeatable Tic-Tac-Toe</title>
+  <meta name="description" content="Challenge an optimal minimax Tic-Tac-Toe engine. Win once and you break the math." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <header class="hero">
+      <h1 class="headline">Beat me if you can.</h1>
+      <p class="subtitle">
+        You are playing an optimal minimax engine on a 3&times;3 board.
+        Every fork is anticipated. Win once and you break the math.
+      </p>
+    </header>
+
+    <section class="arena" aria-label="Tic-Tac-Toe game board">
+      <div class="status-bar" aria-live="polite">
+        <span id="status-dot" class="status-dot is-human" aria-hidden="true"></span>
+        <p id="status-text" class="status-text">Your move. Take any square.</p>
+      </div>
+
+      <div class="board-frame">
+        <div
+          id="board"
+          class="board"
+          role="grid"
+          aria-label="3 by 3 Tic-Tac-Toe grid"
+        >
+          <button type="button" class="cell" data-index="0" aria-label="Row 1, Column 1, empty"></button>
+          <button type="button" class="cell" data-index="1" aria-label="Row 1, Column 2, empty"></button>
+          <button type="button" class="cell" data-index="2" aria-label="Row 1, Column 3, empty"></button>
+          <button type="button" class="cell" data-index="3" aria-label="Row 2, Column 1, empty"></button>
+          <button type="button" class="cell" data-index="4" aria-label="Row 2, Column 2, empty"></button>
+          <button type="button" class="cell" data-index="5" aria-label="Row 2, Column 3, empty"></button>
+          <button type="button" class="cell" data-index="6" aria-label="Row 3, Column 1, empty"></button>
+          <button type="button" class="cell" data-index="7" aria-label="Row 3, Column 2, empty"></button>
+          <button type="button" class="cell" data-index="8" aria-label="Row 3, Column 3, empty"></button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="starter-toggle" role="group" aria-label="Choose who moves first">
+          <button type="button" id="btn-human-first" class="toggle-btn is-active" aria-pressed="true">
+            You move first (X)
+          </button>
+          <button type="button" id="btn-bot-first" class="toggle-btn" aria-pressed="false">
+            Engine moves first (O)
+          </button>
+        </div>
+
+        <button type="button" id="btn-reset" class="reset-btn">
+          Play again
+        </button>
+      </div>
+
+      <dl class="scoreboard" aria-label="Session score">
+        <div class="score-item">
+          <dt class="score-label">You (X)</dt>
+          <dd id="score-human" class="score-value score-human">0</dd>
+        </div>
+        <div class="score-item">
+          <dt class="score-label">Draws</dt>
+          <dd id="score-draws" class="score-value">0</dd>
+        </div>
+        <div class="score-item">
+          <dt class="score-label">Engine (O)</dt>
+          <dd id="score-bot" class="score-value score-bot">0</dd>
+        </div>
+      </dl>
+    </section>
+
+    <footer class="footnote">
+      <p>
+        Solved-game engine: evaluates every reachable board state to depth 9.
+        Best achievable human outcome is a draw.
+      </p>
+    </footer>
+  </main>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
